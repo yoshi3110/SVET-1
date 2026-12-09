@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>СВЕТ-1 / SVET-1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div id="stage">
+  <canvas id="panel" width="1920" height="1080"></canvas>
+</div>
+
+<aside id="drawer">
+  <header>
+    <div class="plate">СВЕТ-1</div>
+    <div class="sub" data-i18n="sub"></div>
+    <button id="hideBtn" class="ghost" data-i18n-title="hide" data-i18n="hide"></button>
+    <label class="line small langline"><span data-i18n="lang"></span><select id="langSel"></select></label>
+  </header>
+
+  <section id="modelBox">
+    <h3 data-i18n="h_model"></h3>
+    <div id="modelStatus" class="status"></div>
+    <div class="bar" id="dlBarBox" hidden><div id="dlBar"></div></div>
+    <div id="catalog"></div>
+    <p class="note" data-i18n="dl_note"></p>
+  </section>
+
+  <section>
+    <h3 data-i18n="h_input"></h3>
+    <div class="row seg">
+      <label><input type="radio" name="mode" value="chat" checked> <span data-i18n="mode_chat"></span></label>
+      <label><input type="radio" name="mode" value="raw"> <span data-i18n="mode_raw"></span></label>
+    </div>
+    <details>
+      <summary data-i18n="sys_summary"></summary>
+      <textarea id="system" rows="2" data-i18n-ph="sys_ph"></textarea>
+      <div id="sysDefault" class="small"></div>
+    </details>
+    <textarea id="prompt" rows="4"></textarea>
+    <div class="grid2">
+      <label><span data-i18n="maxTokens"></span><input id="maxTokens" type="number" value="48" min="1" max="2048"></label>
+      <label><span data-i18n="seed"></span><input id="seed" type="number" value="0"></label>
+      <label><span data-i18n="temp"></span><input id="temp" type="number" value="0.7" step="0.05" min="0" max="2"></label>
+      <label><span data-i18n="topP"></span><input id="topP" type="number" value="0.9" step="0.05" min="0.05" max="1"></label>
+      <label><span data-i18n="rep"></span><input id="rep" type="number" value="1.05" step="0.01" min="1" max="2"></label>
+    </div>
+    <div class="row">
+      <button id="startBtn" class="primary" data-i18n="start"></button>
+      <button id="stopBtn" data-i18n="stop"></button>
+    </div>
+  </section>
+
+  <section>
+    <h3 data-i18n="h_speed"></h3>
+    <label class="line"><span data-i18n="speed_gen"></span> <select id="speedGen">
+      <option value="1" selected></option><option value="2"></option><option value="4"></option>
+      <option value="8"></option><option value="16"></option><option value="64"></option>
+    </select></label>
+    <label class="line"><span data-i18n="speed_read"></span> <select id="speedRead">
+      <option value="8"></option><option value="16"></option>
+      <option value="32" selected></option><option value="64"></option><option value="256"></option>
+    </select></label>
+    <div id="speedInfo" class="small"></div>
+  </section>
+
+  <section>
+    <h3 data-i18n="h_sound"></h3>
+    <label class="slider"><span data-i18n="vol_master"></span><input id="volMaster" type="range" min="0" max="1" step="0.01" value="0.7"></label>
+    <label class="slider"><span data-i18n="vol_bit"></span><input id="volBit" type="range" min="0" max="1" step="0.01" value="0.35"></label>
+    <label class="line small"><span data-i18n="bit_sel"></span> <select id="bitSel"></select></label>
+    <label class="slider"><span data-i18n="vol_pcm"></span><input id="volPcm" type="range" min="0" max="1" step="0.01" value="0.0"></label>
+    <label class="slider"><span data-i18n="vol_chip"></span><input id="volChip" type="range" min="0" max="1" step="0.01" value="0.45"></label>
+  </section>
+
+  <section>
+    <h3 data-i18n="h_light"></h3>
+    <label class="slider"><span data-i18n="glow"></span><input id="glow" type="range" min="0.03" max="1.5" step="0.01" value="0.35"></label>
+  </section>
+
+  <section>
+    <h3 data-i18n="h_rec"></h3>
+    <div class="row">
+      <button id="recBtn" data-i18n="rec_start"></button>
+      <button id="fsBtn" data-i18n="fullscreen"></button>
+    </div>
+    <div id="recInfo" class="small" data-i18n="rec_info"></div>
+  </section>
+
+  <section>
+    <h3 data-i18n="h_out"></h3>
+    <div id="outText"></div>
+  </section>
+  <footer class="small"><span data-i18n="keys"></span><br><span id="version"></span></footer>
+</aside>
+<button id="showBtn" hidden data-i18n="show"></button>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

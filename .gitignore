@@ -1,0 +1,14 @@
+# model weights and downloads (never commit these)
+model/*
+!model/README.md
+*.safetensors
+*.part
+# build output
+dist/
+SVET-1
+SVET-1.exe
+svet-test
+svet-test.exe
+# recordings
+*.webm
+__pycache__/
